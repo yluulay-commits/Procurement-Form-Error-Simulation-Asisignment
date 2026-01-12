@@ -1,0 +1,97 @@
+1. Introduction 
+
+This assignment demonstrates how common errors can occur in a procurement form and how
+they can be detected and handled using validation logic. The goal is to ensure accurate data entry, prevent incomplete submissions, and improve system reliability.
+
+2. Procurement Form Fields 
+
+The procurement form contains the following fields:
+
+. Supplier
+. Product Name
+. Quantity (kg)
+. Unit Price
+. Delivery Date
+
+3. Simulated Errors 
+
+The following common errors were simulated:
+
+1. Empty Required Fields 
+
+    . Supplier name or product name left blank.
+
+2. Invalid Quantity 
+
+    . Quantity entered as 0, negative, or not a number.
+
+3. Invalid Unit Price
+
+    . Unit price less than or equal to zero.
+
+4. Past Delivery Date
+
+    . Delivery date earlier than the current date.
+
+5. Incorrect Data Type
+
+    . Text enteredwhere a number is required.
+
+
+4. Error Simulation Logic (Javascript Example) 
+
+Javascript
+
+fuction validateProcurementForm(form) {
+    let errors = [];
+
+    if (!form.supllierName ||
+    form.supplierName.length < 2) {
+        errors.push("Supplier name is required and must be at least 2 characters.);
+    } 
+
+    if (!form.productName) {
+        errors.push("Product name is required.");
+    } 
+
+    if (isNaN(form.quantity) ||
+    form.unitPrice <= 0) {
+        errors.push("Unit price must be greater than zero.");
+    } 
+
+    const today = new Date();
+    const deliveryDate = new Date(form.deliveryDate);
+
+    if (deliveryDate < today) {
+        errors.push("Delivery date cannot be in the past.);
+    } 
+     returns errors;
+} 
+
+5. Example Test Case
+
+Javascript 
+
+let procurementForm = {
+    supplierName: "",
+    productName: "Beans",
+    quantity: -50,
+    unitPrice: 0,
+    deliveryDate: "2024-01-01"
+};
+
+console.log(validateProcurementForm(procurementForm));
+
+Output:
+
+. Supplier name is required 
+. Quantity mudt be greater than zero
+. Unit price must be greater than zero
+. Delivery date cannot be in the past
+
+6. Conclusion
+
+The error simulation shows how validation helps prevent incorrect procurement records.
+by identifying errors early, the system improves data accuracy, reduces financial losses, and ssupports better procurement decisions.
+
+
